@@ -156,8 +156,8 @@ function createAdditionalFiles(options) {
 
         let contents = fs.readFileSync(`${MYDIR}/bin/${file}`, 'utf8');
 
-        for (const [key, value] of replacements) {
-            contents = contents.replaceAll(`{${key}}`, value);
+        for (const [search, replace] of replacements) {
+            contents = contents.replaceAll(`{${search}}`, replace);
         }
 
         fs.writeFileSync(file, contents);
